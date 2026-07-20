@@ -1,0 +1,271 @@
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #f5f6f8;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: #333;
+}
+
+.navbar {
+  background: white;
+  border-bottom: 1px solid #ddd;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-left a {
+  margin-left: 20px;
+  font-weight: 500;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #f89f1b;
+}
+
+.nav-right a {
+  margin-left: 15px;
+}
+
+.btn {
+  background: #f89f1b;
+  padding: 6px 14px;
+  border-radius: 4px;
+  color: white;
+  display: inline-block;
+  margin-left: 8px;
+}
+
+.nav-left a.logo { color: #f89f1b; font-weight: bold; font-size: 20px; text-decoration: none; }
+.nav-left a { margin-left: 16px; }
+.nav-right a.btn + a.btn { margin-left: 10px; }
+.page {
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  text-align: left;
+  color: #777;
+  font-weight: 500;
+}
+
+/* Difficulty */
+.easy { color: green; }
+.medium { color: orange; }
+.hard { color: red; }
+
+/* Auth pages */
+.auth-box {
+  width: 380px;
+  margin: 80px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.error {
+  background: #fff3f3;
+  color: #b00020;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  border: 1px solid #f1a0a0;
+}
+
+.flash { margin-bottom: 12px; }
+.flash-item {
+  background: #fff8e6;
+  color: #745200;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #f3e0b8;
+  margin-bottom: 6px;
+}
+
+/* Corner login warning */
+.corner-warning {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: #fff4cc;
+  color: #6b4d00;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid #f1d08a;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  z-index: 1000;
+  font-weight: 600;
+}
+@media (max-width: 480px){
+  .corner-warning { right: 8px; left: 8px; top: 12px; }
+}
+
+/* Home hero */
+.hero { text-align: center; padding: 60px 24px; }
+.hero h1 { font-size: 32px; margin-bottom: 12px; }
+.hero p { font-size: 16px; color: #555; margin: 0; }
+
+/* Subtle CTA */
+.cta {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 22px;
+  border-radius: 6px;
+  border: 1px solid #f89f1b;
+  color: #f89f1b;
+  background: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cta:hover {
+  background: #f89f1b;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(248,159,27,0.12);
+}
+@media (max-width: 480px){
+  .cta { display:block; width:100%; margin:20px auto 0; }
+}
+.auth-box input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.auth-box button {
+  width: 100%;
+  padding: 10px;
+  background: #2c7be5;
+  border: none;
+  color: white;
+  border-radius: 4px;
+}
+
+/* Tag cloud */
+:root {
+  --tag-width: 120px;
+  --tag-gap: 12px;
+}
+
+.tag-cloud-container {
+  position: relative;
+}
+
+.tag-cloud {
+  margin: 12px 0 20px 0;
+  display: flex;
+  gap: var(--tag-gap);
+  align-items: center;
+  justify-content: center; /* center tags when they fit */
+  flex-wrap: nowrap; /* keep tags in a single line; allow horizontal scroll if needed */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 8px;
+  box-sizing: border-box;
+
+  /* Scroll snapping */
+  scroll-snap-type: x mandatory;
+}
+.tag-cloud::-webkit-scrollbar { height: 8px; }
+
+/* Uniform fixed-width tag buttons */
+.tag-cloud .tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px; /* internal padding remains consistent */
+  width: var(--tag-width); /* fixed width for identical button sizes */
+  flex: 0 0 var(--tag-width); /* prevent shrinking/growing in flex row */
+  height: 34px;
+  border-radius: 999px;
+  background: #f4f6f8;
+  color: #333;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  text-align: center; /* center text */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  scroll-snap-align: center; /* snap each tag to center */
+}
+.tag-cloud .tag:hover { background: #e9eef6; }
+.tag-cloud .tag.active {
+  background: #f89f1b;
+  color: white;
+}
+
+/* Arrow buttons for scrolling (always visible, semi-transparent) */
+.tag-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: inline-flex; /* always visible */
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: #555;
+  opacity: 0.65; /* semi-transparent look */
+  transition: opacity 0.15s, transform 0.12s;
+}
+.tag-arrow:active { transform: translateY(-50%) scale(0.98); }
+.tag-arrow.left { left: 6px; }
+.tag-arrow.right { right: 6px; }
+.tag-arrow.disabled { opacity: 0.28; pointer-events: none; }
+
+
+/* Tablet breakpoint: slightly narrower tags for better fit */
+@media (max-width: 900px) {
+  :root { --tag-width: 100px; --tag-gap: 10px; }
+  .tag-cloud .tag { height: 32px; font-size: 13px; }
+}
+
+/* Mobile breakpoint: smaller tags and allow touch-scroll with padding */
+@media (max-width: 600px) {
+  :root { --tag-width: 84px; --tag-gap: 8px; }
+  .tag-cloud { padding: 6px 10px; }
+  .tag-cloud .tag { height: 30px; font-size: 12px; }
+}
+
+/* Ensure table tag badges remain visually consistent */
+table .tag { min-width: auto; height: 28px; padding: 4px 8px; font-size: 13px; border-radius: 12px; }
+
+
+/* Make tag links inside table smaller but consistent */
+table .tag { min-width: auto; height: 28px; padding: 4px 8px; font-size: 13px; border-radius: 12px; }
+

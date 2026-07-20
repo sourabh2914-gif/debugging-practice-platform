@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Active Contests</h2>
+
+{% if contests %}
+  {% for c in contests %}
+    <div class="contest">
+      <h3>{{ c.title }}</h3>
+      <div>Ends in: <span class="countdown" data-end="{{ c.end_time.isoformat() }}"></span></div>
+      <div>Ends at (UTC): {{ c.end_time }}</div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No active contests at the moment.</p>
+{% endif %}
+
+<script>
+document.querySelectorAll('.countdown').forEach(el=>{
+  const end = new Date(el.dataset.end);
+  function tick(){
+    const now = new Date();
+    let diff = end - now;
+    if(diff<=0){ el.innerText = 'Ended'; return; }
+    const d = Math.floor(diff/86400000); diff %= 86400000;
+    const h = Math.floor(diff/3600000); diff%=3600000;
+    const m = Math.floor(diff/60000); diff%=60000;
+    const s = Math.floor(diff/1000);
+    el.innerText = `${d}d ${h}h ${m}m ${s}s`;
+    setTimeout(tick,1000);
+  }
+  tick();
+});
+</script>
+
+{% endblock %}

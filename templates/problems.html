@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Problems</h2>
+
+  <div class="tag-cloud-container">
+    <button class="tag-arrow left" aria-label="scroll left">‹</button>
+    <div class="tag-cloud" id="tagRow">
+      <strong style="margin-right:8px; font-weight:700; color:#555; display:flex; align-items:center;">Filter</strong>
+      <a class="tag {% if not active_tag %}active{% endif %}" href="{{ url_for('problems', difficulty=request.args.get('difficulty')) }}">All</a>
+      {% for t, cnt in tag_counts %}
+        <a class="tag {% if active_tag==t %}active{% endif %}" href="{{ url_for('problems', tag=t, difficulty=request.args.get('difficulty')) }}">{{ t }}</a>
+      {% endfor %}
+    </div>
+    <button class="tag-arrow right" aria-label="scroll right">›</button>
+  </div>
+
+  {% block after_tag_cloud %}{% endblock %}
+
+  <script src="/static/js/tag-cloud.js"></script>
+
+  <table>
+    <tr>
+      <th>#</th>
+      <th>Title</th>
+      <th>Difficulty</th>
+      <th>Tags</th>
+      <th>Status</th>
+    </tr>
+
+    {% for p in problems %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td><a href="/problem/{{ p.id }}">{{ p.title }}</a></td>
+      <td class="{{ p.difficulty|lower }}">{{ p.difficulty }}</td>
+      <td>
+        {% if p.tags %}
+          {% for t in p.tags.split(',') %}
+            {% set tt = t.strip() %}
+            <a class="tag" href="{{ url_for('problems', tag=tt) }}">{{ tt }}</a>
+          {% endfor %}
+        {% endif %}
+      </td>
+      <td>{% if p.id in solved %}✅{% else %}—{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+{% endblock %}

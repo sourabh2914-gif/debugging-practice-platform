@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+}
+
+.navbar {
+  background: #1a1a1a;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.navbar a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+}
+
+.container {
+  padding: 30px;
+}
+
+.problem-table, .leaderboard {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.problem-table th, .problem-table td,
+.leaderboard th, .leaderboard td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.easy { color: green; }
+.medium { color: orange; }
+.hard { color: red; }

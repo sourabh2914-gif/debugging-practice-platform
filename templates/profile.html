@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>{{ current_user.username }}</h2>
+
+  <p>Email: {{ current_user.email }}</p>
+
+  <div style="display:flex;gap:40px;margin-top:20px;">
+    <div><strong>{{ solved_count }}</strong><br>Solved</div>
+    <div><strong>{{ accuracy }}%</strong><br>Accuracy</div>
+    <div><strong>{{ streak }}</strong><br>Day Streak</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Solved Problems</h3>
+  <ul>
+    {% for p in solved_problems %}
+      <li><a href="/problem/{{ p.id }}">{{ p.title }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% endblock %}

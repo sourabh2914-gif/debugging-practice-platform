@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+  <title>DebugCode</title>
+  <link rel="stylesheet" href="/static/css/leetcode.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <a class="logo" href="/">DebugCode</a>
+    <a href="/">Home</a>
+  </div>
+
+  <div class="nav-right">
+    {% if current_user.is_authenticated %}
+      <a href="/profile">{{ current_user.username }}</a>
+      <a href="/logout">Logout</a>
+    {% else %}
+      <a class="btn" href="/register">Register</a>
+      <a class="btn" href="/login">Login</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="page">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {# Deduplicate messages preserving order #}
+      {% set seen = namespace(values=[]) %}
+      {% for m in messages %}
+        {% if m not in seen.values %}
+          {% set _ = seen.values.append(m) %}
+        {% endif %}
+      {% endfor %}
+
+      {# Corner warning for login prompt specifically #}
+      {% if 'Please log in to access this page.' in seen.values %}
+        <div class="corner-warning">Please log in to access this page.</div>
+      {% endif %}
+
+      <div class="flash">
+        {% for m in seen.values %}
+          <div class="flash-item">{{ m }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</div>
+
+<script>
+// Auto-hide corner warning after 6s
+setTimeout(()=>{
+  const el = document.querySelector('.corner-warning');
+  if(!el) return;
+  el.style.transition = 'opacity 0.5s, transform 0.5s';
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(-6px)';
+  setTimeout(()=>el.remove(),500);
+}, 6000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Problem</h2>
+
+<p>{{ problem.title }}</p>
+<p>{{ problem.description }}</p>
+
+<div id="editor" style="height:300px;"></div>
+<button onclick="run()">Run</button>
+<button onclick="submit()">Submit</button>
+<pre id="out"></pre>
+
+<script>
+const PID = {{ problem.id }};
+const CODE = `{{ problem.buggy_code }}`;
+</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+<script src="/static/js/editor.js"></script>
+
+{% endblock %}
